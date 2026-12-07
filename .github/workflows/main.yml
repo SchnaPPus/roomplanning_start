@@ -19,11 +19,22 @@ jobs:
             echo "HTML errors found"
             exit 1
           fi
-  test_js:
+    test_js:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: echo "A"
+      - name: Check script.js
+        run: |
+          status=$(curl -sS -X POST \
+            --data-urlencode "input@script.js" \
+            -o result.txt -w "%{http_code}" \
+            https://www.toptal.com/developers/javascript-minifier/api/raw)
+          cat result.txt
+          if grep -q '"errors"' result.txt; then
+            echo "JavaScript errors found"
+            exit 1
+          fi
+          test "$status" = "200"
 
   build:
     needs: [test_html, test_js]
