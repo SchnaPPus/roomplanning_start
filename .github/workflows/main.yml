@@ -3,7 +3,7 @@ name: CI
 on: push
 
 jobs:
-    test_html:
+test_html:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -19,7 +19,7 @@ jobs:
             echo "HTML errors found"
             exit 1
           fi
-
+          
   test_js:
     runs-on: ubuntu-latest
     steps:
