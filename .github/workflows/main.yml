@@ -19,9 +19,10 @@ jobs:
             echo "HTML errors found"
             exit 1
           fi
-    test_js:
+
+  test_js:
     runs-on: ubuntu-latest
-     steps:
+    steps:
       - uses: actions/checkout@v7
       - name: Check script.js
         run: |
@@ -35,6 +36,7 @@ jobs:
             exit 1
           fi
           test "$status" = "200"
+
   build:
     needs: [test_html, test_js]
     runs-on: ubuntu-latest
